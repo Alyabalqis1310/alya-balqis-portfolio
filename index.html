@@ -346,6 +346,11 @@
     .closing .eyebrow { color: #aab8bf; }
     .closing h2 { margin-top: 18px; font-size: clamp(2.8rem, 6vw, 5rem); }
     .closing p { max-width: 550px; margin: 20px 0 29px; color: #b8c4ca; }
+    .references { margin: 28px 0 30px; }
+    .references h3 { margin: 0 0 12px; color: white; font: 600 1.25rem var(--serif); }
+    .reference-list { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    .reference-list a { color: var(--lime); text-decoration: none; font-weight: 700; }
+    .reference-list a:hover { text-decoration: underline; }
     .footer { padding: 22px 0; background: #0b1520; color: #95a4ab; font-size: .77rem; }
     .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .footer p { margin: 0; }
@@ -607,6 +612,13 @@
         <span class="eyebrow">A work in progress, by design</span>
         <h2>Ready to learn.<br>Ready to contribute.</h2>
         <p>My path is still unfolding. I’m committed to growing into a thoughtful, dependable public servant—one responsibility, one team, and one opportunity at a time.</p>
+        <div class="references" aria-label="References">
+          <h3>References</h3>
+          <div class="reference-list">
+            <a href="mailto:lyaqiss1310@gmail.com">lyaqiss1310@gmail.com</a>
+            <a href="tel:+60132587809">013-2587809</a>
+          </div>
+        </div>
         <button class="button button-primary" type="button" onclick="window.print()">Save résumé as PDF <span aria-hidden="true">↗</span></button>
       </div>
     </section>
