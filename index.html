@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="description" content="Alya Balqis — Public Administration student at Universiti Utara Malaysia, building a purposeful career in public service.">
+  <title>Alya Balqis | Public Administration</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142231;
+      --ink-soft: #24374a;
+      --paper: #f6f4ee;
+      --white: #fffefa;
+      --muted: #6f7b84;
+      --line: #e4e1d8;
+      --lime: #d4f078;
+      --coral: #ff8c73;
+      --blue: #dcecf0;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Aptos", "Segoe UI", Arial, sans-serif;
+      --page-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #89969b;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 1px; background: var(--coral); content: ""; }
+    .section { padding: 112px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 42px;
+    }
+    h2 {
+      max-width: 660px;
+      margin: 12px 0 0;
+      font: 500 clamp(2.3rem, 5vw, 4rem)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .section-note { max-width: 300px; margin: 0 0 5px; color: var(--muted); font-size: .94rem; }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(255 255 255 / 10%);
+      background: rgb(16 29 43 / 96%);
+      color: #fff;
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
+      font: 700 .86rem var(--serif);
+    }
+    .brand-name { font-size: .9rem; font-weight: 600; letter-spacing: .02em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: #c7d0d5; font-size: .82rem; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--lime); }
+    .nav-links .nav-cta {
+      padding: 10px 16px;
+      border: 1px solid rgb(255 255 255 / 30%);
+      border-radius: 99px;
+      color: #fff;
+    }
+    .menu-toggle {
+      display: none;
+      padding: 8px 0 8px 12px;
+      border: 0;
+      background: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 92px 0 98px;
+      background:
+        radial-gradient(ellipse at 81% 35%, rgb(212 240 120 / 9%), transparent 29%),
+        var(--ink);
+      color: white;
+    }
+    .hero::after {
+      position: absolute;
+      right: 8%;
+      bottom: -230px;
+      width: 470px;
+      height: 470px;
+      border: 1px solid rgb(212 240 120 / 12%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 7%;
+    }
+    .hero-copy { padding: 14px 0 22px; }
+    .hero .eyebrow { color: #aab8bf; }
+    .hero h1 {
+      max-width: 700px;
+      margin: 22px 0 20px;
+      font: 500 clamp(3.25rem, 5vw, 5rem)/.98 var(--serif);
+      letter-spacing: -.055em;
+    }
+    .hero h1 span { color: var(--lime); font-style: italic; }
+    .hero-lede { max-width: 530px; margin: 0; color: #c1cbd0; font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 99px;
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--lime); color: var(--ink); }
+    .button-ghost { border-color: rgb(255 255 255 / 28%); color: white; }
+    .button-ghost:hover { background: rgb(255 255 255 / 8%); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 25px; margin-top: 38px; color: #99aab2; font-size: .8rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta span::before { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); content: ""; }
+
+    .portrait-stage { position: relative; width: min(100%, 420px); margin: 0 auto; }
+    .portrait-frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: .84;
+      border-radius: 48% 48% 22px 22px;
+      background: #d6d0c4;
+      box-shadow: 0 30px 80px rgb(0 0 0 / 26%);
+    }
+    .portrait-frame::after {
+      position: absolute;
+      inset: 48% 0 0;
+      background: linear-gradient(transparent, rgb(16 29 43 / 14%));
+      content: "";
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; }
+    .portrait-caption {
+      position: absolute;
+      right: -31px;
+      bottom: 32px;
+      z-index: 2;
+      max-width: 220px;
+      padding: 17px 19px;
+      border: 1px solid rgb(255 255 255 / 60%);
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 12px 35px rgb(0 0 0 / 14%);
+      transform: rotate(2deg);
+    }
+    .portrait-caption strong { display: block; font: 600 1.15rem var(--serif); }
+    .portrait-caption span { color: var(--muted); font-size: .75rem; }
+    .portrait-badge {
+      position: absolute;
+      top: 13%;
+      left: -30px;
+      display: grid;
+      width: 82px;
+      height: 82px;
+      place-content: center;
+      border: 1px solid rgb(212 240 120 / 45%);
+      border-radius: 50%;
+      color: var(--lime);
+      font-size: .65rem;
+      line-height: 1.35;
+      text-align: center;
+      transform: rotate(-12deg);
+    }
+
+    .intro { padding: 93px 0; background: var(--white); }
+    .intro-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 9%; }
+    .intro-aside { padding-top: 8px; }
+    .intro-aside p { max-width: 250px; margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
+    .intro-copy { max-width: 760px; }
+    .intro-copy p { margin: 0; font: 500 clamp(1.55rem, 3.2vw, 2.5rem)/1.42 var(--serif); letter-spacing: -.02em; }
+    .intro-copy p em { color: #758a32; font-style: normal; }
+
+    .strengths { background: var(--paper); }
+    .strength-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .strength-card {
+      min-height: 240px;
+      padding: 27px 26px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--white);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .strength-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgb(20 34 49 / 7%); }
+    .card-number { color: #98a0a0; font-size: .74rem; font-weight: 700; letter-spacing: .1em; }
+    .strength-card h3 { margin: 29px 0 8px; font: 600 1.45rem var(--serif); }
+    .strength-card p { max-width: 290px; margin: 0; color: var(--muted); font-size: .9rem; }
+    .skill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+    .skill-pill { padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; color: #53616a; font-size: .78rem; }
+
+    .profile-section { background: var(--white); }
+    .profile-panel {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--ink);
+      color: white;
+    }
+    .profile-intro { padding: 44px; background: #1b3042; }
+    .profile-intro .eyebrow { color: #aab8bf; }
+    .profile-intro h3 { margin: 21px 0 15px; font: 500 2.5rem/1.12 var(--serif); }
+    .profile-intro p { max-width: 340px; margin: 0; color: #b8c4ca; font-size: .91rem; }
+    .profile-code { display: flex; gap: 9px; margin-top: 31px; }
+    .profile-code span {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 21%);
+      border-radius: 50%;
+      color: var(--lime);
+      font: 600 1rem var(--serif);
+    }
+    .profile-code span:first-child { background: var(--lime); color: var(--ink); }
+    .profile-facets { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 25px 38px; }
+    .facet { padding: 22px 18px; border-bottom: 1px solid rgb(255 255 255 / 13%); }
+    .facet:nth-child(odd) { border-right: 1px solid rgb(255 255 255 / 13%); }
+    .facet:nth-last-child(-n+2) { border-bottom: 0; }
+    .facet .letter { color: var(--coral); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .facet h4 { margin: 5px 0 7px; font: 600 1.25rem var(--serif); }
+    .facet p { margin: 0; color: #aebdc4; font-size: .81rem; }
+
+    .career { background: var(--blue); }
+    .career .section-note { color: #63747b; }
+    .career-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; align-items: start; }
+    .career-card {
+      position: sticky;
+      top: 108px;
+      padding: 33px;
+      border: 1px solid rgb(20 34 49 / 10%);
+      border-radius: 18px;
+      background: rgb(255 255 255 / 68%);
+    }
+    .career-card .eyebrow { color: #76858b; }
+    .career-card h3 { margin: 18px 0 12px; font: 500 2.15rem/1.16 var(--serif); }
+    .career-card p { margin: 0; color: #5d6d74; font-size: .91rem; }
+    .career-card .role-label { display: inline-block; margin-top: 23px; padding: 8px 12px; border-radius: 99px; background: var(--lime); font-size: .74rem; font-weight: 700; }
+    .career-card .alt-role { display: block; margin-top: 14px; color: #67767d; font-size: .79rem; }
+    .timeline { position: relative; padding-left: 30px; }
+    .timeline::before { position: absolute; top: 8px; bottom: 24px; left: 7px; width: 1px; background: #9fb6bb; content: ""; }
+    .timeline-item { position: relative; padding: 0 0 34px 12px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      position: absolute;
+      top: 6px;
+      left: -29px;
+      width: 11px;
+      height: 11px;
+      border: 3px solid var(--blue);
+      border-radius: 50%;
+      background: #49616c;
+      box-shadow: 0 0 0 1px #49616c;
+      content: "";
+    }
+    .timeline-item.current::before { background: var(--coral); box-shadow: 0 0 0 1px var(--coral); }
+    .timeline-step { color: #687e83; font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .timeline-item h3 { margin: 7px 0 7px; font: 600 1.42rem var(--serif); }
+    .timeline-item p { max-width: 500px; margin: 0; color: #5e7077; font-size: .9rem; }
+
+    .education { background: var(--paper); }
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .edu-card { display: flex; gap: 20px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .edu-icon {
+      display: grid;
+      flex: 0 0 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #344b59;
+      font-size: 1.1rem;
+    }
+    .edu-card h3 { margin: 2px 0 5px; font: 600 1.2rem var(--serif); }
+    .edu-card p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .note { margin: 18px 0 0; color: var(--muted); font-size: .76rem; }
+
+    .closing { position: relative; overflow: hidden; padding: 105px 0; background: var(--ink); color: white; }
+    .closing::before {
+      position: absolute;
+      top: -185px;
+      right: -55px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgb(212 240 120 / 17%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgb(212 240 120 / 3%), 0 0 0 78px rgb(212 240 120 / 3%);
+      content: "";
+    }
+    .closing-content { position: relative; max-width: 770px; }
+    .closing .eyebrow { color: #aab8bf; }
+    .closing h2 { margin-top: 18px; font-size: clamp(2.8rem, 6vw, 5rem); }
+    .closing p { max-width: 550px; margin: 20px 0 29px; color: #b8c4ca; }
+    .footer { padding: 22px 0; background: #0b1520; color: #95a4ab; font-size: .77rem; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer p { margin: 0; }
+    .back-top { color: var(--lime); text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+
+    @media (max-width: 800px) {
+      .section { padding: 82px 0; }
+      .hero { padding: 73px 0 78px; }
+      .hero-grid { grid-template-columns: 1fr .8fr; gap: 5%; }
+      .portrait-caption { right: -12px; }
+      .portrait-badge { left: -16px; }
+      .intro-grid { gap: 5%; }
+      .strength-grid { grid-template-columns: 1fr 1fr; }
+      .profile-panel { grid-template-columns: 1fr; }
+      .profile-intro { padding: 34px; }
+      .career-grid { gap: 5%; }
+      .career-card { padding: 25px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--page-width), calc(100% - 36px)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 17px;
+        border-top: 1px solid rgb(255 255 255 / 10%);
+        background: var(--ink);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 4px; }
+      .nav-links .nav-cta { align-self: flex-start; margin-top: 7px; padding: 9px 15px; }
+      .hero { padding: 55px 0 69px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 47px; }
+      .hero h1 { max-width: 560px; font-size: clamp(3.2rem, 14vw, 5.2rem); }
+      .hero-lede { font-size: .98rem; }
+      .portrait-stage { width: min(76%, 340px); }
+      .portrait-frame { aspect-ratio: .91; }
+      .portrait-caption { right: -38px; bottom: 22px; }
+      .portrait-badge { left: -33px; }
+      .hero-meta { gap: 14px 19px; margin-top: 28px; }
+      .intro { padding: 66px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 26px; }
+      .intro-aside p { max-width: 360px; margin-top: 11px; }
+      .section-heading { display: block; margin-bottom: 31px; }
+      .section-note { margin-top: 15px; }
+      .strength-grid { grid-template-columns: 1fr; }
+      .strength-card { min-height: 205px; }
+      .strength-card h3 { margin-top: 21px; }
+      .profile-intro { padding: 29px 25px; }
+      .profile-intro h3 { font-size: 2.1rem; }
+      .profile-facets { padding: 14px 15px; }
+      .facet { padding: 18px 12px; }
+      .career-grid { grid-template-columns: 1fr; gap: 38px; }
+      .career-card { position: static; }
+      .education-grid { grid-template-columns: 1fr; }
+      .edu-card { padding: 22px; }
+      .closing { padding: 80px 0; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media print {
+      .site-header, .hero-actions, .back-top { display: none !important; }
+      body, .hero, .closing { background: white !important; color: var(--ink) !important; }
+      .hero { padding: 35px 0; }
+      .hero-lede, .hero-meta, .closing p, .profile-intro p, .facet p { color: #43515a !important; }
+      .portrait-stage { width: 240px; }
+      .section { padding: 38px 0; break-inside: avoid; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Alya Balqis home">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-name">Alya Balqis</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#strengths">Strengths</a>
+        <a href="#profile">RIASEC</a>
+        <a href="#career">Career path</a>
+        <a class="nav-cta" href="#education">My résumé ↓</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Public Administration · UUM</span>
+          <h1 id="hero-title">Thoughtful work.<br><span>Public purpose.</span></h1>
+          <p class="hero-lede">I’m Alya Balqis — a Public Administration student who enjoys bringing structure to a plan, people to a team, and care to the work that serves a community.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#career">Explore my direction <span aria-hidden="true">↘</span></a>
+            <a class="button button-ghost" href="#about">Get to know me</a>
+          </div>
+          <div class="hero-meta" aria-label="Profile details">
+            <span>Universiti Utara Malaysia</span>
+            <span>Future public servant</span>
+          </div>
+        </div>
+        <div class="portrait-stage">
+          <div class="portrait-frame">
+            <img src="assets/portrait.png" alt="Portrait of Alya Balqis">
+          </div>
+          <div class="portrait-badge" aria-label="Enterprising, Conventional, Social">E · C · S<br>RIASEC</div>
+          <div class="portrait-caption"><strong>People first.</strong><span>Organised with purpose.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="intro-grid wrap reveal">
+        <div class="intro-aside">
+          <span class="eyebrow">A little about me</span>
+          <p>Curiosity, responsibility, and a willingness to keep learning shape the way I work.</p>
+        </div>
+        <div class="intro-copy">
+          <p>I like turning moving parts into a plan people can follow. Whether I’m coordinating a group assignment, organising information, or supporting someone who needs help, I bring <em>care, clarity, and follow-through</em> to the team.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section strengths" id="strengths">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">How I show up</span><h2>Reliable by nature.<br>Growing by choice.</h2></div>
+          <p class="section-note">The strengths I bring are grounded in real study and teamwork experiences—and sharpened with every new challenge.</p>
+        </div>
+        <div class="strength-grid">
+          <article class="strength-card reveal">
+            <span class="card-number">01 / OWNERSHIP</span>
+            <h3>Follow-through</h3>
+            <p>I stay responsible when a task gets difficult, seek guidance when I need it, and keep working until it is done.</p>
+          </article>
+          <article class="strength-card reveal">
+            <span class="card-number">02 / TEAMWORK</span>
+            <h3>Bring people together</h3>
+            <p>I enjoy starting discussions, sharing ideas, dividing tasks, and making space for different points of view.</p>
+          </article>
+          <article class="strength-card reveal">
+            <span class="card-number">03 / ORGANISATION</span>
+            <h3>Make the details work</h3>
+            <p>I plan ahead, organise information clearly, and look for the cause of a problem before working toward a solution.</p>
+          </article>
+        </div>
+        <div class="skill-row reveal" aria-label="Core strengths">
+          <span class="skill-pill">Programme coordination</span>
+          <span class="skill-pill">Team collaboration</span>
+          <span class="skill-pill">Document organisation</span>
+          <span class="skill-pill">Problem-solving</span>
+          <span class="skill-pill">Communication growth</span>
+          <span class="skill-pill">Trustworthiness</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section profile-section" id="profile">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">The person behind the plan</span><h2>A career fit with a human side.</h2></div>
+          <p class="section-note">Holland’s RIASEC framework helped me connect my interests and working style to a career in management and public service.</p>
+        </div>
+        <div class="profile-panel reveal">
+          <div class="profile-intro">
+            <span class="eyebrow">My RIASEC profile</span>
+            <h3>Enterprising.<br>Conventional.<br>Social.</h3>
+            <p>A blend of initiative, organisation, and service—well suited to coordinating work and helping an organisation deliver for people.</p>
+            <div class="profile-code" aria-label="E C S"><span>E</span><span>C</span><span>S</span></div>
+          </div>
+          <div class="profile-facets">
+            <article class="facet"><span class="letter">E · Enterprising</span><h4>Take initiative</h4><p>Enjoys managing activities, stepping up, and working with others toward a shared goal.</p></article>
+            <article class="facet"><span class="letter">C · Conventional</span><h4>Create structure</h4><p>Values planning, orderly information, and making tasks easier to track and complete.</p></article>
+            <article class="facet"><span class="letter">S · Social</span><h4>Support people</h4><p>Listens, offers help, and contributes to a team through cooperation and care.</p></article>
+            <article class="facet"><span class="letter">Shared values</span><h4>Honesty & trust</h4><p>Believes integrity and responsibility are essential to meaningful public service.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section career" id="career">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Where I’m headed</span><h2>A clear direction.<br>Room to keep growing.</h2></div>
+          <p class="section-note">My next steps connect what I’m learning now to a long-term contribution in Malaysia’s public sector.</p>
+        </div>
+        <div class="career-grid">
+          <aside class="career-card reveal">
+            <span class="eyebrow">Career goal</span>
+            <h3>Administrative Officer Grade N9</h3>
+            <p>Public Administration brings together the work I’m drawn to: planning, coordinating responsibilities, managing information, and helping public organisations serve their communities well.</p>
+            <span class="role-label">Primary direction · Public sector</span>
+            <span class="alt-role">An aligned alternative: Human Resource Officer</span>
+          </aside>
+          <div class="timeline" aria-label="Career roadmap">
+            <article class="timeline-item current reveal">
+              <span class="timeline-step">Now · Build the foundation</span>
+              <h3>Grow at university</h3>
+              <p>Complete my studies at Universiti Utara Malaysia, strengthen my academic knowledge, and build confidence through university programmes and group work.</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span class="timeline-step">Next · Practise and contribute</span>
+              <h3>Turn experience into capability</h3>
+              <p>Take on committee responsibilities, keep developing leadership and communication, and learn through courses, seminars, or career-related workshops.</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span class="timeline-step">Then · Begin in public service</span>
+              <h3>Apply what I’ve learned</h3>
+              <p>Seek public-sector opportunities in administration and continue learning on the job, with honesty and trustworthiness as a foundation.</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span class="timeline-step">Long term · Make an impact</span>
+              <h3>Serve with purpose</h3>
+              <p>Grow into a capable, respected administrative officer who helps an organisation meet its goals and contributes positively to Malaysian society.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education" id="education">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Résumé snapshot</span><h2>Learning, leading, contributing.</h2></div>
+          <p class="section-note">A concise view of the foundations and experiences I’m carrying into my career.</p>
+        </div>
+        <div class="education-grid">
+          <article class="edu-card reveal">
+            <span class="edu-icon" aria-hidden="true">✳</span>
+            <div><h3>Universiti Utara Malaysia</h3><p>Current student · Building knowledge in Public Administration and preparing for public-sector work.</p></div>
+          </article>
+          <article class="edu-card reveal">
+            <span class="edu-icon" aria-hidden="true">↗</span>
+            <div><h3>Team & committee experience</h3><p>Group assignment coordinator and treasurer experience, developing organisation, responsibility, and teamwork.</p></div>
+          </article>
+        </div>
+        <p class="note reveal">The source portfolio notes a recognised bachelor’s degree (or equivalent) and at least a Grade C in Bahasa Melayu at SPM (or equivalent) among the stated role requirements. Please verify current eligibility with the official SPA listing.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-content wrap reveal">
+        <span class="eyebrow">A work in progress, by design</span>
+        <h2>Ready to learn.<br>Ready to contribute.</h2>
+        <p>My path is still unfolding. I’m committed to growing into a thoughtful, dependable public servant—one responsibility, one team, and one opportunity at a time.</p>
+        <button class="button button-primary" type="button" onclick="window.print()">Save résumé as PDF <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row wrap">
+      <p>© <span id="year"></span> Alya Balqis · Personal portfolio</p>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("open");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+    } else {
+      document.querySelectorAll(".reveal").forEach((item) => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
