@@ -6,6 +6,6 @@ A responsive personal portfolio and e-resume highlighting my Public Administrati
 
 Open `index.html` in a browser. The portrait is stored in `assets/portrait.png`.
 
-## Publish
+## Enable GitHub Pages
 
-This site is configured for GitHub Pages from the `main` branch root.
+In repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. The site will be available at `https://alyabalqis1310.github.io/alya-balqis-portfolio/` after Pages finishes its first build.
